@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Congratulations Bilha Mwangi!</title>
+<title>Congratulations Bilha & Mercy!</title>
 
 <style>
 * {
@@ -17,34 +17,22 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #123c69, #6b3fa0, #e5ad32);
-    overflow-x: hidden;
     padding: 20px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #123c69, #8e44ad, #e5ad32);
+    overflow-x: hidden;
 }
 
 .card {
     position: relative;
     z-index: 2;
-    max-width: 480px;
     width: 100%;
-    background: white;
-    padding: 40px 28px;
+    max-width: 650px;
+    padding: 45px 25px;
     text-align: center;
-    border-radius: 22px;
+    background: white;
+    border-radius: 25px;
     box-shadow: 0 15px 40px rgba(0,0,0,0.25);
-    animation: appear 1s ease;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(35px) scale(.95);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
 }
 
 .crown {
@@ -52,50 +40,42 @@ body {
     animation: bounce 1.5s infinite;
 }
 
-@keyframes bounce {
-    50% { transform: translateY(-10px); }
-}
-
 h1 {
-    color: #123c69;
-    font-size: 32px;
-    margin-bottom: 10px;
-}
-
-h2 {
     color: #d69b16;
-    font-size: 27px;
+    font-size: 38px;
     margin: 15px 0;
 }
 
-p {
-    color: #555;
-    line-height: 1.8;
-    font-size: 16px;
-}
-
-.message {
-    background: #fff8e5;
-    padding: 18px;
-    border-radius: 12px;
+.names {
+    color: #123c69;
+    font-size: 29px;
+    line-height: 1.6;
+    font-weight: bold;
     margin: 20px 0;
 }
 
-.signature {
-    color: #123c69;
+.message {
+    color: #444;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.wishes {
+    color: #8e44ad;
+    font-size: 19px;
     font-weight: bold;
-    margin-top: 25px;
+    margin-top: 20px;
 }
 
 button {
     background: #123c69;
     color: white;
     border: none;
-    padding: 13px 22px;
-    border-radius: 25px;
-    font-size: 15px;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 16px;
     cursor: pointer;
-    margin-top: 12px;
+    margin-top: 25px;
 }
 
 button:hover {
@@ -103,13 +83,19 @@ button:hover {
     color: #123c69;
 }
 
+.footer {
+    margin-top: 25px;
+    color: #777;
+    font-size: 14px;
+}
+
 .confetti {
     position: fixed;
     top: -15px;
     width: 10px;
-    height: 15px;
+    height: 14px;
     z-index: 1;
-    animation: fall linear forwards;
+    animation: fall 4s linear forwards;
 }
 
 @keyframes fall {
@@ -119,10 +105,14 @@ button:hover {
     }
 }
 
-.footer {
-    font-size: 12px;
-    color: #888;
-    margin-top: 25px;
+@keyframes bounce {
+    50% { transform: translateY(-10px); }
+}
+
+@media(max-width: 480px) {
+    h1 { font-size: 30px; }
+    .names { font-size: 24px; }
+    .message { font-size: 16px; }
 }
 </style>
 </head>
@@ -134,54 +124,43 @@ button:hover {
 
     <h1>Congratulations!</h1>
 
-    <h2>Bilha Mwangi</h2>
+    <div class="names">
+        Bilha Mwangi<br>
+        &amp;<br>
+        Mercy Kang'ethe
+    </div>
 
     <div class="message">
-        <p>
-            🌸 Today is a special day to celebrate you! 🌸
-        </p>
+        Today is a special moment worth celebrating!
 
-        <p>
-            Your dedication, courage and determination
-            deserve to be celebrated.
-        </p>
+        <br><br>
 
-        <p>
-            May this achievement be the beginning of
-            greater opportunities, happiness and success.
-            Keep shining and believing in yourself!
-        </p>
+        May your achievements open doors to
+        greater opportunities, happiness and success.
+
+        Keep believing in yourselves, keep shining
+        and continue making a difference.
     </div>
 
-    <p>
-        You are amazing. Keep reaching for the stars! ⭐
-    </p>
-
-    <div class="signature">
-        With warmest congratulations ❤️
+    <div class="wishes">
+        Your future is bright. Keep soaring! 🌟
     </div>
 
-    <button onclick="celebrate()">
-        Celebrate Again 🎉
-    </button>
+    <button onclick="celebrate()">Celebrate Again 🎉</button>
 
     <div class="footer">
-        Made with appreciation and best wishes.
+        With warm wishes and congratulations ❤️
     </div>
 </div>
 
 <script>
 function celebrate() {
     const colours = [
-        "#e5ad32",
-        "#ff69b4",
-        "#123c69",
-        "#7c3aed",
-        "#16a34a",
-        "#f97316"
+        "#e5ad32", "#e74c3c", "#3498db",
+        "#2ecc71", "#9b59b6", "#ff69b4"
     ];
 
-    for (let i = 0; i < 90; i++) {
+    for (let i = 0; i < 100; i++) {
         const piece = document.createElement("div");
         piece.className = "confetti";
 
@@ -192,16 +171,13 @@ function celebrate() {
         piece.style.animationDuration =
             (2 + Math.random() * 3) + "s";
 
-        piece.style.animationDelay =
-            Math.random() * 1.5 + "s";
-
         document.body.appendChild(piece);
 
-        setTimeout(() => piece.remove(), 6000);
+        setTimeout(() => piece.remove(), 5000);
     }
 }
 
-window.addEventListener("load", celebrate);
+window.onload = celebrate;
 </script>
 
 </body>
