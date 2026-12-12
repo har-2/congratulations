@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Congratulations Bilha Mwangi!</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #123c69, #6b3fa0, #e5ad32);
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.card {
+    position: relative;
+    z-index: 2;
+    max-width: 480px;
+    width: 100%;
+    background: white;
+    padding: 40px 28px;
+    text-align: center;
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.crown {
+    font-size: 55px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-10px); }
+}
+
+h1 {
+    color: #123c69;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #d69b16;
+    font-size: 27px;
+    margin: 15px 0;
+}
+
+p {
+    color: #555;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.message {
+    background: #fff8e5;
+    padding: 18px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.signature {
+    color: #123c69;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+button {
+    background: #123c69;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+button:hover {
+    background: #e5ad32;
+    color: #123c69;
+}
+
+.confetti {
+    position: fixed;
+    top: -15px;
+    width: 10px;
+    height: 15px;
+    z-index: 1;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.footer {
+    font-size: 12px;
+    color: #888;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="crown">👑</div>
+
+    <h1>Congratulations!</h1>
+
+    <h2>Bilha Mwangi</h2>
+
+    <div class="message">
+        <p>
+            🌸 Today is a special day to celebrate you! 🌸
+        </p>
+
+        <p>
+            Your dedication, courage and determination
+            deserve to be celebrated.
+        </p>
+
+        <p>
+            May this achievement be the beginning of
+            greater opportunities, happiness and success.
+            Keep shining and believing in yourself!
+        </p>
+    </div>
+
+    <p>
+        You are amazing. Keep reaching for the stars! ⭐
+    </p>
+
+    <div class="signature">
+        With warmest congratulations ❤️
+    </div>
+
+    <button onclick="celebrate()">
+        Celebrate Again 🎉
+    </button>
+
+    <div class="footer">
+        Made with appreciation and best wishes.
+    </div>
+</div>
+
+<script>
+function celebrate() {
+    const colours = [
+        "#e5ad32",
+        "#ff69b4",
+        "#123c69",
+        "#7c3aed",
+        "#16a34a",
+        "#f97316"
+    ];
+
+    for (let i = 0; i < 90; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti";
+
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.backgroundColor =
+            colours[Math.floor(Math.random() * colours.length)];
+
+        piece.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        piece.style.animationDelay =
+            Math.random() * 1.5 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 6000);
+    }
+}
+
+window.addEventListener("load", celebrate);
+</script>
+
+</body>
+</html>
